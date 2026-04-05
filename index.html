@@ -642,6 +642,28 @@
   set('uPerAssignment', $f(TOTAL / ASSIGNMENTS));
   set('uPerCP',         $f(TOTAL / CREDIT_PTS));
 
+  // Hero number — driven by requestAnimationFrame for millisecond precision
+  const heroEl = document.getElementById('heroDebt');
+  const START_MS = START.getTime();
+  const END_MS   = END.getTime();
+
+  function fmtDebt(debt) {
+    const integer  = Math.floor(debt);
+    const frac     = debt - integer;
+    const intStr   = integer.toLocaleString('en-AU');
+    const fracStr  = frac.toFixed(6).slice(2); // 6 digits, no "0."
+    return '$' + intStr + '.' + fracStr;
+  }
+
+  function rafLoop() {
+    const nowMs  = Date.now();
+    const elMs   = Math.max(0, nowMs - START_MS);
+    const pct    = Math.min(1, elMs / (END_MS - START_MS));
+    heroEl.textContent = fmtDebt(pct * TOTAL);
+    requestAnimationFrame(rafLoop);
+  }
+  requestAnimationFrame(rafLoop);
+
   function tick() {
     const now     = new Date();
     const elapsed = Math.max(0, (now - START) / 1000);
@@ -650,8 +672,7 @@
     const left    = TOTAL - debt;
     const secsLeft = Math.max(0, TOTAL_SECS - elapsed);
 
-    // Hero
-    set('heroDebt',      $f(debt));
+    // Hero (remaining + days — hero debt handled by rAF above)
     set('heroRemaining', $f(left));
     set('heroDays',      nf(Math.floor(elapsed / 86400)));
     set('heroDaysLeft',  nf(Math.floor(secsLeft / 86400)));
