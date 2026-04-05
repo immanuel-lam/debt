@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uni Debt Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0c0c0c;
+      --border:  #1f1f1f;
+      --border2: #2a2a2a;
+      --accent:  #d42b2b;
+      --text:    #dedede;
+      --sub:     #888;
+      --faint:   #3a3a3a;
+      --green:   #2d9960;
+    }
+
+    html[data-theme="light"] {
+      --bg:      #f7f7f5;
+      --border:  #e2e2e0;
+      --border2: #d4d4d0;
+      --accent:  #c42020;
+      --text:    #141414;
+      --sub:     #777;
+      --faint:   #bdbdba;
+      --green:   #1e7a4a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--sub);
+    }
+
+    .site-title strong {
+      color: var(--text);
+    }
+
+    .site-meta {
+      font-size: 0.75rem;
+      color: var(--faint);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 48px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--sub);
+      margin-bottom: 14px;
+    }
+
+    .hero-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -2px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-sub {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub-item {}
+
+    .hero-sub-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .hero-sub-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .hero-sub-value.green { color: var(--green); }
+
+    /* ── Progress ── */
+    .progress-wrap {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-top span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sub);
+    }
+
+    .progress-top strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 1s linear;
+    }
+
+    .progress-dates {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.65rem;
+      color: var(--faint);
+    }
+
+    /* ── Stat tables ── */
+    .tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      .tables { grid-template-columns: 1fr; }
+      .stat-col { border-right: none !important; border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 28px; }
+    }
+
+    .stat-col {
+      padding: 0 32px 0 0;
+      margin-right: 32px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-col:last-child {
+      border-right: none;
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .stat-col-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--faint);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-name {
+      font-size: 0.75rem;
+      color: var(--sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stat-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--faint);
+      margin: 0 8px;
+      position: relative;
+      top: -3px;
+    }
+
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.green  { color: var(--green); }
+    .stat-val.dim    { color: var(--sub); }
+
+    /* ── Estimated progress ── */
+    .est-section {
+      padding-top: 32px;
+    }
+
+    .est-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--faint);
+      margin-bottom: 20px;
+    }
+
+    .est-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 0;
+    }
+
+    @media (max-width: 700px) {
+      .est-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .est-item {}
+
+    .est-item-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .est-item-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .est-item-of {
+      font-size: 0.7rem;
+      color: var(--faint);
+      margin-top: 4px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer span {
+      font-size: 0.68rem;
+      color: var(--faint);
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── Theme toggle ── */
+    #themeToggle {
+      background: none;
+      border: 1px solid var(--border2);
+      color: var(--sub);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    #themeToggle:hover {
+      border-color: var(--sub);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-title">UTS &nbsp;·&nbsp; <strong>Bachelor of Cybersecurity</strong> &nbsp;·&nbsp; C10471</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="site-meta">Mar 2026 – Nov 2028 &nbsp;·&nbsp; $29,332.00 &nbsp;·&nbsp; 144 cp &nbsp;·&nbsp; 24 subjects</div>
+      <button id="themeToggle">light</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">Debt incurred so far</div>
+    <div class="hero-number" id="heroDebt">$0.00</div>
+    <div class="hero-sub">
+      <div class="hero-sub-item">
+        <div class="hero-sub-label">Remaining</div>
+        <div class="hero-sub-value green" id="heroRemaining">$29,332.00</div>
+      </div>
+      <div class="hero-sub-item">
+        <div class="hero-sub-label">Total cost</div>
+        <div class="hero-sub-value" style="color:var(--sub)">$29,332.00</div>
+      </div>
+      <div class="hero-sub-item">
+        <div class="hero-sub-label">Days elapsed</div>
+        <div class="hero-sub-value" id="heroDays">0</div>
+      </div>
+      <div class="hero-sub-item">
+        <div class="hero-sub-label">Days remaining</div>
+        <div class="hero-sub-value green" id="heroDaysLeft">—</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Degree progress</span>
+      <strong id="progressPct">0.0000%</strong>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-dates">
+      <span>March 2026</span>
+      <span>November 2028</span>
+    </div>
+  </div>
+
+  <div class="tables">
+
+    <!-- Col 1: Spending rate -->
+    <div class="stat-col">
+      <div class="stat-col-title">Spending rate</div>
+
+      <div class="stat-row">
+        <span class="stat-name">Per second</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val dim" id="rPerSec">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per minute</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val dim" id="rPerMin">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per hour</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="rPerHour">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per day</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="rPerDay">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per week</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="rPerWeek">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per month</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val accent" id="rPerMonth">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per year</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val accent" id="rPerYear">—</span>
+      </div>
+    </div>
+
+    <!-- Col 2: Time -->
+    <div class="stat-col">
+      <div class="stat-col-title">Time</div>
+
+      <div class="stat-row">
+        <span class="stat-name">Seconds elapsed</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val dim" id="tSecs">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Hours elapsed</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="tHours">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Days elapsed</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="tDays">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Weeks elapsed</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="tWeeks">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Weeks remaining</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val green" id="tWeeksLeft">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Days remaining</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val green" id="tDaysLeft">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Semesters remaining</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val green" id="tSemsLeft">—</span>
+      </div>
+    </div>
+
+    <!-- Col 3: Per unit -->
+    <div class="stat-col">
+      <div class="stat-col-title">Cost per unit</div>
+
+      <div class="stat-row">
+        <span class="stat-name">Per semester</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerSem">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per subject</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerSubject">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per study week</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerStudyWeek">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per contact hour</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerContactHr">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per lecture (1.5 h)</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerLecture">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per lab session (1.5 h)</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val" id="uPerLab">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per assignment</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val accent" id="uPerAssignment">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-name">Per credit point</span>
+        <span class="stat-dots"></span>
+        <span class="stat-val accent" id="uPerCP">—</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Estimated progress -->
+  <div class="est-section">
+    <div class="est-title">Estimated progress &nbsp;·&nbsp; linear approximation</div>
+    <div class="est-grid">
+
+      <div class="est-item">
+        <div class="est-item-label">Subjects done</div>
+        <div class="est-item-value" id="eSubs">0</div>
+        <div class="est-item-of">of 24</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Assignments done</div>
+        <div class="est-item-value" id="eAssignments">0</div>
+        <div class="est-item-of">of 96</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Lectures attended</div>
+        <div class="est-item-value" id="eLectures">0</div>
+        <div class="est-item-of">of 312</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Labs attended</div>
+        <div class="est-item-value" id="eLabs">0</div>
+        <div class="est-item-of">of 312</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Credit points</div>
+        <div class="est-item-value" id="eCP">0</div>
+        <div class="est-item-of">of 144</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Semesters done</div>
+        <div class="est-item-value" id="eSems">0</div>
+        <div class="est-item-of">of 6</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Contact hours</div>
+        <div class="est-item-value" id="eHours">0</div>
+        <div class="est-item-of">of 936</div>
+      </div>
+
+      <div class="est-item">
+        <div class="est-item-label">Study weeks</div>
+        <div class="est-item-value" id="eWeeks">0</div>
+        <div class="est-item-of">of 78</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span><span class="live-dot"></span>live · updates every second</span>
+    <span>UTS C10471 &nbsp;·&nbsp; 24 subjects &nbsp;·&nbsp; 144 cp &nbsp;·&nbsp; 6 semesters &nbsp;·&nbsp; 936 contact hours</span>
+  </footer>
+
+<script>
+  const START      = new Date('2026-03-01T00:00:00');
+  const END        = new Date('2028-11-30T23:59:59');
+  const TOTAL      = 29332.00;
+  const TOTAL_SECS = (END - START) / 1000;
+
+  const SEMESTERS   = 6;
+  const SUBJECTS    = 24;
+  const WEEKS_SEM   = 13;
+  const STUDY_WEEKS = SEMESTERS * WEEKS_SEM;      // 78
+  const CONTACT_HRS = SUBJECTS * WEEKS_SEM * 3;  // 936 (3h/wk/subject)
+  const LECTURES    = SUBJECTS * WEEKS_SEM;       // 312
+  const LABS        = SUBJECTS * WEEKS_SEM;       // 312
+  const ASSIGNMENTS = SUBJECTS * 4;               // 96
+  const CREDIT_PTS  = 144;
+
+  const R_SEC   = TOTAL / TOTAL_SECS;
+  const R_MIN   = R_SEC * 60;
+  const R_HOUR  = R_SEC * 3600;
+  const R_DAY   = R_SEC * 86400;
+  const R_WEEK  = R_SEC * 604800;
+  const R_MONTH = TOTAL / 32;
+  const R_YEAR  = TOTAL / 3;
+
+  function $f(n, d = 2) {
+    return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function nf(n, d = 0) {
+    return n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function set(id, v) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  }
+
+  // Static
+  set('rPerSec',        $f(R_SEC, 6));
+  set('rPerMin',        $f(R_MIN, 4));
+  set('rPerHour',       $f(R_HOUR));
+  set('rPerDay',        $f(R_DAY));
+  set('rPerWeek',       $f(R_WEEK));
+  set('rPerMonth',      $f(R_MONTH));
+  set('rPerYear',       $f(R_YEAR));
+  set('uPerSem',        $f(TOTAL / SEMESTERS));
+  set('uPerSubject',    $f(TOTAL / SUBJECTS));
+  set('uPerStudyWeek',  $f(TOTAL / STUDY_WEEKS));
+  set('uPerContactHr',  $f(TOTAL / CONTACT_HRS));
+  set('uPerLecture',    $f(TOTAL / LECTURES));
+  set('uPerLab',        $f(TOTAL / LABS));
+  set('uPerAssignment', $f(TOTAL / ASSIGNMENTS));
+  set('uPerCP',         $f(TOTAL / CREDIT_PTS));
+
+  function tick() {
+    const now     = new Date();
+    const elapsed = Math.max(0, (now - START) / 1000);
+    const pct     = Math.min(1, elapsed / TOTAL_SECS);
+    const debt    = pct * TOTAL;
+    const left    = TOTAL - debt;
+    const secsLeft = Math.max(0, TOTAL_SECS - elapsed);
+
+    // Hero
+    set('heroDebt',      $f(debt));
+    set('heroRemaining', $f(left));
+    set('heroDays',      nf(Math.floor(elapsed / 86400)));
+    set('heroDaysLeft',  nf(Math.floor(secsLeft / 86400)));
+
+    // Time col
+    set('tSecs',     nf(Math.floor(elapsed)));
+    set('tHours',    nf(Math.floor(elapsed / 3600)));
+    set('tDays',     nf(Math.floor(elapsed / 86400)));
+    set('tWeeks',    nf(Math.floor(elapsed / 604800)));
+    set('tWeeksLeft',nf(Math.floor(secsLeft / 604800)));
+    set('tDaysLeft', nf(Math.floor(secsLeft / 86400)));
+
+    const weeksElapsed   = elapsed / 604800;
+    const semsCompleted  = Math.min(SEMESTERS, Math.floor(weeksElapsed / WEEKS_SEM));
+    const semsLeft       = SEMESTERS - semsCompleted;
+    set('tSemsLeft', nf(semsLeft));
+
+    // Progress bar
+    set('progressPct', (pct * 100).toFixed(4) + '%');
+    document.getElementById('progressFill').style.width = (pct * 100) + '%';
+
+    // Estimated
+    const subsDone  = semsCompleted * (SUBJECTS / SEMESTERS);
+    const studyWkDone = Math.min(STUDY_WEEKS, Math.round(pct * STUDY_WEEKS));
+    set('eSubs',        nf(Math.min(SUBJECTS, subsDone)));
+    set('eAssignments', nf(Math.min(ASSIGNMENTS, Math.round(pct * ASSIGNMENTS))));
+    set('eLectures',    nf(Math.min(LECTURES,    Math.round(pct * LECTURES))));
+    set('eLabs',        nf(Math.min(LABS,        Math.round(pct * LABS))));
+    set('eCP',          nf(Math.min(CREDIT_PTS,  subsDone * (CREDIT_PTS / SUBJECTS))));
+    set('eSems',        nf(semsCompleted));
+    set('eHours',       nf(Math.min(CONTACT_HRS, Math.round(pct * CONTACT_HRS))));
+    set('eWeeks',       nf(studyWkDone));
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // Theme toggle
+  const html   = document.documentElement;
+  const btn    = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('theme');
+  if (stored === 'light') { html.dataset.theme = 'light'; btn.textContent = 'dark'; }
+
+  btn.addEventListener('click', () => {
+    const isLight = html.dataset.theme === 'light';
+    html.dataset.theme    = isLight ? '' : 'light';
+    btn.textContent       = isLight ? 'light' : 'dark';
+    localStorage.setItem('theme', isLight ? 'dark' : 'light');
+  });
+</script>
+</body>
+</html>
