@@ -353,9 +353,9 @@
 <body>
 
   <header class="site-header">
-    <div class="site-title">UTS &nbsp;·&nbsp; <strong>Bachelor of Cybersecurity</strong> &nbsp;·&nbsp; C10471</div>
+    <div class="site-title">UTS &nbsp;·&nbsp; <strong>B Cybersecurity / B Criminology</strong></div>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-      <div class="site-meta">Mar 2026 – Nov 2028 &nbsp;·&nbsp; $29,332.00 &nbsp;·&nbsp; 144 cp &nbsp;·&nbsp; 24 subjects</div>
+      <div class="site-meta">Mar 2026 – Nov 2029 &nbsp;·&nbsp; $75,000.00 &nbsp;·&nbsp; 192 cp &nbsp;·&nbsp; 32 subjects</div>
       <button id="themeToggle">light</button>
     </div>
   </header>
@@ -366,11 +366,11 @@
     <div class="hero-sub">
       <div class="hero-sub-item">
         <div class="hero-sub-label">Remaining</div>
-        <div class="hero-sub-value green" id="heroRemaining">$29,332.00</div>
+        <div class="hero-sub-value green" id="heroRemaining">$75,000.00</div>
       </div>
       <div class="hero-sub-item">
         <div class="hero-sub-label">Total cost</div>
-        <div class="hero-sub-value" style="color:var(--sub)">$29,332.00</div>
+        <div class="hero-sub-value" style="color:var(--sub)">$75,000.00</div>
       </div>
       <div class="hero-sub-item">
         <div class="hero-sub-label">Days elapsed</div>
@@ -393,7 +393,7 @@
     </div>
     <div class="progress-dates">
       <span>March 2026</span>
-      <span>November 2028</span>
+      <span>November 2029</span>
     </div>
   </div>
 
@@ -537,49 +537,49 @@
       <div class="est-item">
         <div class="est-item-label">Subjects done</div>
         <div class="est-item-value" id="eSubs">0</div>
-        <div class="est-item-of">of 24</div>
+        <div class="est-item-of">of 32</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Assignments done</div>
         <div class="est-item-value" id="eAssignments">0</div>
-        <div class="est-item-of">of 96</div>
+        <div class="est-item-of">of 128</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Lectures attended</div>
         <div class="est-item-value" id="eLectures">0</div>
-        <div class="est-item-of">of 312</div>
+        <div class="est-item-of">of 416</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Labs attended</div>
         <div class="est-item-value" id="eLabs">0</div>
-        <div class="est-item-of">of 312</div>
+        <div class="est-item-of">of 416</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Credit points</div>
         <div class="est-item-value" id="eCP">0</div>
-        <div class="est-item-of">of 144</div>
+        <div class="est-item-of">of 192</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Semesters done</div>
         <div class="est-item-value" id="eSems">0</div>
-        <div class="est-item-of">of 6</div>
+        <div class="est-item-of">of 8</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Contact hours</div>
         <div class="est-item-value" id="eHours">0</div>
-        <div class="est-item-of">of 936</div>
+        <div class="est-item-of">of 1,248</div>
       </div>
 
       <div class="est-item">
         <div class="est-item-label">Study weeks</div>
         <div class="est-item-value" id="eWeeks">0</div>
-        <div class="est-item-of">of 78</div>
+        <div class="est-item-of">of 104</div>
       </div>
 
     </div>
@@ -587,32 +587,32 @@
 
   <footer>
     <span><span class="live-dot"></span>live · updates every second</span>
-    <span>UTS C10471 &nbsp;·&nbsp; 24 subjects &nbsp;·&nbsp; 144 cp &nbsp;·&nbsp; 6 semesters &nbsp;·&nbsp; 936 contact hours</span>
+    <span>UTS &nbsp;·&nbsp; B Cybersecurity / B Criminology &nbsp;·&nbsp; 32 subjects &nbsp;·&nbsp; 192 cp &nbsp;·&nbsp; 8 semesters &nbsp;·&nbsp; 1,248 contact hours</span>
   </footer>
 
 <script>
   const START      = new Date('2026-03-01T00:00:00');
-  const END        = new Date('2028-11-30T23:59:59');
-  const TOTAL      = 29332.00;
+  const END        = new Date('2029-11-30T23:59:59');
+  const TOTAL      = 75000.00;
   const TOTAL_SECS = (END - START) / 1000;
 
-  const SEMESTERS   = 6;
-  const SUBJECTS    = 24;
+  const SEMESTERS   = 8;
+  const SUBJECTS    = 32;
   const WEEKS_SEM   = 13;
-  const STUDY_WEEKS = SEMESTERS * WEEKS_SEM;      // 78
-  const CONTACT_HRS = SUBJECTS * WEEKS_SEM * 3;  // 936 (3h/wk/subject)
-  const LECTURES    = SUBJECTS * WEEKS_SEM;       // 312
-  const LABS        = SUBJECTS * WEEKS_SEM;       // 312
-  const ASSIGNMENTS = SUBJECTS * 4;               // 96
-  const CREDIT_PTS  = 144;
+  const STUDY_WEEKS = SEMESTERS * WEEKS_SEM;      // 104
+  const CONTACT_HRS = SUBJECTS * WEEKS_SEM * 3;  // 1248 (3h/wk/subject)
+  const LECTURES    = SUBJECTS * WEEKS_SEM;       // 416
+  const LABS        = SUBJECTS * WEEKS_SEM;       // 416
+  const ASSIGNMENTS = SUBJECTS * 4;               // 128
+  const CREDIT_PTS  = 192;
 
   const R_SEC   = TOTAL / TOTAL_SECS;
   const R_MIN   = R_SEC * 60;
   const R_HOUR  = R_SEC * 3600;
   const R_DAY   = R_SEC * 86400;
   const R_WEEK  = R_SEC * 604800;
-  const R_MONTH = TOTAL / 32;
-  const R_YEAR  = TOTAL / 3;
+  const R_MONTH = TOTAL / 44;
+  const R_YEAR  = TOTAL / 4;
 
   function $f(n, d = 2) {
     return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
